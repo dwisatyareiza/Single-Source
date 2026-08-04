@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Single Source</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <img src="icons/logo.jpeg" alt="Logo Pegadaian">
+        <div>
+          <h1>Single Source</h1>
+          <p>Program Information</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button id="btnHomeSide" class="sidebar-link active" type="button">
+          <span>⌂</span>
+          Beranda
+        </button>
+
+        <button id="btnSidebarProgramAktif" class="sidebar-link" type="button">
+          <span>▣</span>
+          Program Aktif
+        </button>
+
+        <button id="btnSidebarAkanBerakhir" class="sidebar-link" type="button">
+          <span>◴</span>
+          Program Akan Berakhir
+        </button>
+
+        <button id="btnSidebarProgramBerakhir" class="sidebar-link" type="button">
+          <span>□</span>
+          Program Berakhir
+        </button>
+
+        <button id="btnAdminLoginSide" class="sidebar-link" type="button">
+          <span>⚙</span>
+          Login Admin
+        </button>
+      </nav>
+
+      <div class="sidebar-info">
+        <div class="sidebar-info-icon">💡</div>
+        <strong>Satu Portal, Satu Data</strong>
+        <p>Akses cepat informasi program dalam satu sumber.</p>
+      </div>
+    </aside>
+
+    <div id="mobileSidebarOverlay" class="mobile-sidebar-overlay"></div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="app-content">
+
+      <!-- TOPBAR -->
+      <header class="app-header">
+
+        <button id="btnMobileMenu" class="mobile-menu-button" type="button">
+          ☰
+        </button>
+      
+        <div class="brand">
+          <div class="brand-logo">
+            <img src="icons/logo.jpeg" alt="Logo">
+          </div>
+
+          <div class="brand-text">
+            <h1>Single Source</h1>
+            <p>Single Source of Program Information</p>
+          </div>
+        </div>
+
+        <div class="top-search">
+          <input 
+            type="text" 
+            id="globalSearchInput" 
+            placeholder="Cari program, keyword, atau topik..."
+          >
+        </div>
+
+        <nav class="header-nav">
+          <button id="btnHome" class="nav-button">Home</button>
+          <button id="btnAdminLogin" class="nav-button primary">Login Admin</button>
+        </nav>
+      </header>
+
+
+      <main class="app-main">
+
+        <!-- HOME PAGE -->
+        <section id="homePage" class="page active">
+
+          <section class="program-hero">
+            <div class="program-hero-left">
+              <div class="program-hero-icon">✈️</div>
+
+              <div>
+                <h2>PROGRAM BOARD</h2>
+                <h3>Informasi Program Pegadaian</h3>
+                <p>Semua program dalam satu sumber, mudah dicari, cepat diakses.</p>
+              </div>
+            </div>
+
+            <div class="program-summary">
+              <div class="summary-card">
+                <strong id="statProgramAktif">0</strong>
+                <span>Program Aktif</span>
+              </div>
+
+              <div class="summary-card">
+                <strong id="statAkanBerakhir">0</strong>
+                <span>Akan Berakhir</span>
+              </div>
+
+              <div class="summary-card">
+                <strong id="statTotalProgram">0</strong>
+                <span>Total Program</span>
+              </div>
+
+              <div class="summary-card">
+                <strong>3</strong>
+                <span>Departemen</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="program-filter-bar">
+            <div class="filter-tabs">
+              <button class="filter-tab active" type="button" data-filter-department="ALL">
+                ✈️ Semua Program
+              </button>
+
+              <button class="filter-tab" type="button" data-filter-department="GADAI">
+                <span class="dept-pill gadai">GD</span>
+                Gadai
+              </button>
+
+              <button class="filter-tab" type="button" data-filter-department="NON GADAI">
+                <span class="dept-pill non-gadai">NG</span>
+                Non Gadai
+              </button>
+
+              <button class="filter-tab" type="button" data-filter-department="CHANNEL">
+                <span class="dept-pill channel">CH</span>
+                Channel
+              </button>
+            </div>
+
+            <div class="filter-status">
+              <select id="programStatusFilter">
+                <option value="ALL">Semua Status</option>
+                <option value="AKTIF">Program Aktif</option>
+                <option value="AKAN_BERAKHIR">Akan Berakhir ≤ 30 Hari</option>
+                <option value="BERAKHIR">Program Berakhir</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="content-card program-board-card">
+            <div class="section-header program-board-header">
+              <div>
+                <h3 id="programTitle">Jadwal Program Aktif</h3>
+                <p id="programSubtitle">
+                  Program aktif berdasarkan departemen, diurutkan berdasarkan periode terdekat.
+                </p>
+              </div>
+
+              <div class="last-update">
+                <span id="lastUpdateText">Terakhir diperbarui: -</span>
+                <button id="btnRefreshHome" type="button" class="refresh-button">↻</button>
+              </div>
+            </div>
+
+            <div id="programList" class="program-table-area">
+              <div class="table-wrapper">
+                <table class="data-table user-program-table">
+                  <thead>
+                    <tr>
+                      <th>Kode Program</th>
+                      <th>Judul Program</th>
+                      <th>Periode Program</th>
+                      <th>Sisa Waktu</th>
+                      <th>Preview</th>
+                    </tr>
+                  </thead>
+                  <tbody id="programTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="inlinePreviewPanel" class="inline-preview-panel hidden">
+              <div class="inline-preview-header">
+                <div>
+                  <h4 id="inlinePreviewTitle">Preview Dokumen</h4>
+                  <p id="inlinePreviewSubtitle">Pilih dokumen dari daftar program.</p>
+                </div>
+            
+                <button id="btnCloseInlinePreview" type="button" class="small-button gray">
+                  Tutup
+                </button>
+              </div>
+            
+              <div class="inline-preview-body">
+                <iframe id="inlinePreviewFrame" src="" loading="lazy"></iframe>
+              </div>
+            </div>
+
+            <div class="program-note">
+              ⓘ Klik tombol detail di sudut preview file untuk mendownload.
+            </div>
+          </section>
+
+        </section>
+
+        <!-- DETAIL PAGE -->
+        <section id="detailPage" class="page">
+          <button id="btnBackToHome" class="back-button">← Kembali</button>
+
+          <div class="content-card">
+            <div class="detail-header">
+              <div>
+                <h2 id="detailProgramName">Nama Program</h2>
+                <p id="detailProgramMeta">Departemen • Periode • Status</p>
+              </div>
+            </div>
+
+            <div class="document-section">
+              <h3>Dokumen Program</h3>
+              <div id="documentList" class="document-list"></div>
+            </div>
+
+            <div class="documentation-section">
+              <h3>Dokumentasi</h3>
+              <div id="documentationList" class="documentation-list"></div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- LOGIN PAGE -->
+        <section id="loginPage" class="page">
+          <div class="login-wrapper">
+            <form id="loginForm" class="login-card">
+              <h2>Login Admin</h2>
+
+              <label for="username">Username</label>
+              <input type="text" id="username" autocomplete="username" required>
+
+              <label for="password">Password</label>
+              <input type="password" id="password" autocomplete="current-password" required>
+
+              <button type="submit" class="submit-button">Login</button>
+            </form>
+          </div>
+        </section>
+
+
+        <!-- ADMIN PAGE -->
+        <section id="adminPage" class="page">
+          <div class="admin-header">
+            <div>
+              <h2>Dashboard Admin</h2>
+              <p>Kelola program dan dokumen.</p>
+            </div>
+
+            <div class="admin-actions">
+              <button id="btnShowCreateProgram" class="submit-button">+ Tambah Program</button>
+              <button id="btnLogout" class="danger-button">Logout</button>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="filter-row">
+              <select id="adminDepartmentFilter">
+                <option value="GADAI">GADAI</option>
+                <option value="NON GADAI">NON GADAI</option>
+                <option value="CHANNEL">CHANNEL</option>
+              </select>
+
+              <button id="btnRefreshAdmin" class="secondary-button">Refresh</button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Program</th>
+                    <th>Periode</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProgramTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- PROGRAM FORM PAGE -->
+        <section id="programFormPage" class="page">
+          <button id="btnBackToAdmin" class="back-button">← Kembali ke Dashboard</button>
+
+          <form id="programForm" class="content-card form-card">
+            <h2 id="programFormTitle">Tambah Program</h2>
+
+            <input type="hidden" id="formMode" value="create">
+            <input type="hidden" id="programId">
+
+            <label for="programDepartment">Departemen</label>
+            <select id="programDepartment" required>
+              <option value="">Pilih Departemen</option>
+              <option value="GADAI">GADAI</option>
+              <option value="NON GADAI">NON GADAI</option>
+              <option value="CHANNEL">CHANNEL</option>
+            </select>
+
+            <label for="programName">Nama Program</label>
+            <input type="text" id="programName" required>
+            <label for="programDescription">Deskripsi Singkat</label>
+<textarea
+  id="programDescription"
+  rows="3"
+  placeholder="Contoh: Program promosi untuk meningkatkan transaksi produk gadai."
+></textarea>
+
+
+
+            <div class="form-grid">
+              <div>
+                <label for="startDate">Tanggal Mulai</label>
+                <input type="date" id="startDate" required>
+              </div>
+
+              <div>
+                <label for="endDate">Tanggal Selesai</label>
+                <input type="date" id="endDate" required>
+              </div>
+            </div>
+
+            <label for="gracePeriod">Masa Tenggang</label>
+            <input type="number" id="gracePeriod" value="7" min="0" required>
+
+            <button type="submit" class="submit-button">Simpan Program</button>
+          </form>
+        </section>
+
+
+        <!-- UPLOAD PAGE -->
+        <section id="uploadPage" class="page">
+          <button id="btnBackFromUpload" class="back-button">← Kembali ke Dashboard</button>
+
+          <div class="content-card">
+            <div class="section-header">
+              <div>
+                <h2 id="uploadProgramName">Upload Dokumen</h2>
+                <p id="uploadProgramMeta">Pilih kategori dokumen lalu unggah file.</p>
+              </div>
+            </div>
+
+            <form id="uploadForm" class="upload-form">
+              <input type="hidden" id="uploadDepartment">
+              <input type="hidden" id="uploadProgramId">
+
+              <label for="uploadCategory">Kategori Dokumen</label>
+              <select id="uploadCategory" required>
+                <option value="">Pilih Kategori</option>
+                <option value="SURAT">Surat</option>
+                <option value="FORM">Form</option>
+                <option value="FLYER">Flyer</option>
+                <option value="PENETAPAN">Surat Penetapan</option>
+                <option value="DOKUMENTASI">Dokumentasi</option>
+                <option value="LPJ">LPJ</option>
+              </select>
+
+              <label for="uploadFile">File</label>
+              <input type="file" id="uploadFile" required>
+
+              <button type="submit" class="submit-button">Upload Dokumen</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="app-footer">
+        <p>© 2026 Single Source</p>
+      </footer>
+
+    </div>
+  </div>
+
+
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loader"></div>
+    <p>Memproses...</p>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+
+  <script src="js/api.js"></script>
+  <script src="js/user.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
